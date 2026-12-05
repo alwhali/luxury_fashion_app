@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:luxury_fashion_app/screens/home_screen.dart';
 
 void main() {
   runApp(const MyApp());
@@ -11,9 +12,10 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      debugShowCheckedModeBanner: false,
       title: 'Luxuary Fashion App',
       theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.deepPurple)),
-      home: Placeholder(),
+      home: HomeScreen(),
     );
   }
 }
