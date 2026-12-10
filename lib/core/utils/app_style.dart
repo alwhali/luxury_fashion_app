@@ -56,6 +56,13 @@ class AppStyle {
     // height: 18,
     color: const Color(0xFF9E9E9E),
   );
+  static TextStyle tenorSans15Grey = TextStyle(
+    overflow: TextOverflow.ellipsis,
+    fontFamily: "Tenor Sans",
+    fontWeight: FontWeight(400),
+    fontSize: 15,
+    color: const Color(0xFF9E9E9E),
+  );
   static TextStyle tenorSans18white = TextStyle(
     overflow: TextOverflow.ellipsis,
     fontFamily: "Tenor Sans",
@@ -80,5 +87,49 @@ class AppStyle {
     fontFamily: "Abhaya Libre",
     fontWeight: FontWeight(600),
     letterSpacing: 2,
+  );
+
+  static TextStyle tenorSans14Black = TextStyle(
+    overflow: TextOverflow.ellipsis,
+    fontFamily: "Tenor Sans",
+    fontWeight: FontWeight(400),
+    fontSize: 14,
+    color: AppColors.pureBlackColor,
+  );
+  static TextStyle tenorSans12DarkGrey = TextStyle(
+    overflow: TextOverflow.ellipsis,
+    fontFamily: "Tenor Sans",
+    fontWeight: FontWeight(400),
+    fontSize: 12,
+    color: AppColors.greyLabelColor,
+  );
+  static TextStyle tenorSans14GreyLabel = TextStyle(
+    overflow: TextOverflow.ellipsis,
+    fontFamily: "Tenor Sans",
+    fontWeight: FontWeight(400),
+    fontSize: 14,
+    color: AppColors.greyLabelColor,
+  );
+  static TextStyle tenorSans15Orange = TextStyle(
+    overflow: TextOverflow.ellipsis,
+    fontFamily: "Tenor Sans",
+    fontWeight: FontWeight(400),
+    fontSize: 15,
+    color: AppColors.orangeColor,
+  );
+  static TextStyle tenorSans16Orange = TextStyle(
+    overflow: TextOverflow.ellipsis,
+    fontFamily: "Tenor Sans",
+    fontWeight: FontWeight(400),
+    fontSize: 16,
+    letterSpacing: 3,
+    color: AppColors.orangeColor,
+  );
+  static TextStyle tenorSans14GreyBody = TextStyle(
+    overflow: TextOverflow.ellipsis,
+    fontFamily: "Tenor Sans",
+    fontWeight: FontWeight(400),
+    fontSize: 14,
+    color: AppColors.greyBodyColor,
   );
 }

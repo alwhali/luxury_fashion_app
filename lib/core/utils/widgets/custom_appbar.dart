@@ -24,7 +24,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
         children: [
           Gap(16),
           SvgPicture.asset(
-            "assest/svgs/Menu.svg",
+            "assets/svgs/Menu.svg",
             height: 26,
             width: 26,
             color: myForegroundColor,
@@ -33,14 +33,14 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       ),
       centerTitle: true,
       title: SvgPicture.asset(
-        "assest/logo/Logo.svg",
+        "assets/logo/Logo.svg",
         height: 26,
         width: 26,
         color: myForegroundColor,
       ),
       actions: [
         SvgPicture.asset(
-          "assest/svgs/Search.svg",
+          "assets/svgs/Search.svg",
           height: 26,
           width: 26,
           color: myForegroundColor,
@@ -48,7 +48,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
 
         Gap(16),
         SvgPicture.asset(
-          "assest/svgs/shopping bag.svg",
+          "assets/svgs/shopping bag.svg",
           height: 26,
           width: 26,
           color: myForegroundColor,

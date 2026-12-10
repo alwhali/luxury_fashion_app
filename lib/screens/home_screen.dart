@@ -23,6 +23,7 @@ class HomeScreen extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8),
           child: Stack(
             children: [
+              //number 10 and october and collection
               Positioned(
                 top: 0,
                 left: 0,
@@ -46,29 +47,23 @@ class HomeScreen extends StatelessWidget {
                   ],
                 ),
               ),
+
               CustomScrollView(
                 slivers: [
                   SliverToBoxAdapter(
                     child: Padding(
                       padding: const EdgeInsets.only(top: 120.0, bottom: 16),
                       child: Stack(
-                        alignment: AlignmentGeometry.topCenter,
-
                         children: [
-                          // cover image and number 10 above it
-                          Stack(
-                            children: [
-                              Image.asset("assest/cover/image 20.png"),
-                              Positioned(
-                                bottom: 16,
-                                right: -10,
-                                child: SvgPicture.asset(
-                                  "assest/svgs/102.svg",
+                          Image.asset("assest/cover/image 20.png"),
+                          Positioned(
+                            bottom: 16,
+                            right: -10,
+                            child: SvgPicture.asset(
+                              "assest/svgs/102.svg",
 
-                                  color: AppColors.grey3Color,
-                                ),
-                              ),
-                            ],
+                              color: AppColors.grey3Color,
+                            ),
                           ),
                         ],
                       ),

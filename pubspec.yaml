@@ -33,6 +33,7 @@ dependencies:
     sdk: flutter
   flutter_svg: ^2.5.1
   gap: ^3.1.0
+  provider: ^6.1.5+1
 
 dev_dependencies:
 
@@ -57,12 +58,12 @@ flutter:
   uses-material-design: true
   # To add assets to your application, add an assets section, like this:
   assets:
-    - assest/cover/
-    - assest/fonts/
-    - assest/logo/
-    - assest/products/
-    - assest/svgs/
-    - assest/texts/
+    - assets/cover/
+    - assets/fonts/
+    - assets/logo/
+    - assets/products/
+    - assets/svgs/
+    - assets/texts/
   #   - images/a_dot_ham.jpeg
 
   # An image asset can refer to one or more resolution-specific "variants", see
@@ -75,10 +76,10 @@ flutter:
   fonts:
     - family: Tenor Sans
       fonts:
-        - asset: assest/fonts/Tenor_Sans/TenorSans-Regular.ttf
+        - asset: assets/fonts/Tenor_Sans/TenorSans-Regular.ttf
     - family: AbhayaLibre
       fonts:
-        - asset: assest/fonts/Abhaya_Libre/AbhayaLibre-Bold.ttf
+        - asset: assets/fonts/Abhaya_Libre/AbhayaLibre-Bold.ttf
   #         style: italic
   #   - family: Trajan Pro
   #     fonts:
