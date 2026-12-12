@@ -3,10 +3,12 @@ import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:luxury_fashion_app/core/utils/app_color.dart';
 import 'package:luxury_fashion_app/core/utils/app_style.dart';
+import 'package:luxury_fashion_app/core/utils/widgets/custom_add_remove_product.dart';
 import 'package:luxury_fashion_app/core/utils/widgets/custom_appbar.dart';
 import 'package:luxury_fashion_app/core/utils/widgets/custom_button.dart';
-import 'package:luxury_fashion_app/core/utils/widgets/custom_line_widget.dart';
+import 'package:luxury_fashion_app/core/utils/widgets/custom_header_of_body.dart';
 import 'package:luxury_fashion_app/models/product_model.dart';
+import 'package:luxury_fashion_app/screens/place_order/ui/place_order.dart';
 import 'package:luxury_fashion_app/screens/product_details/logic/provider.dart';
 import 'package:provider/provider.dart';
 
@@ -14,8 +16,8 @@ import 'package:provider/provider.dart';
 /// page "Open Fashion Screen", 375x797) inside the existing target file
 /// `lib/screens/product_details.dart`.
 class ProductDetailsScreen extends StatefulWidget {
-  const ProductDetailsScreen({super.key, required this._productModel});
-  final ProductModel _productModel;
+  const ProductDetailsScreen({super.key, required this.productModel});
+  final ProductModel productModel;
 
   @override
   State<ProductDetailsScreen> createState() => _ProductDetailsScreenState();
@@ -24,6 +26,8 @@ class ProductDetailsScreen extends StatefulWidget {
 class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
   @override
   Widget build(BuildContext context) {
+    // final myProvider =Provider.of<Counter>(context);
+    // final myProvider = context.read<Counter>();
     return Scaffold(
       backgroundColor: AppColors.whiteColor,
       appBar: CustomAppBar(isBlack: false),
@@ -34,19 +38,13 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const Gap(34),
-              CustomHeaderOfBodyWidget(),
+              CustomHeaderOfBodyWidget(Title: 'CHECKOUT'),
               const Gap(20),
 
               // ---------- Cart item ----------
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                child: SizedBox(
-                  width: 313,
-                  height: 134,
-                  child: ProductCardCheckoutWidget(
-                    product: widget._productModel,
-                  ),
-                ),
+                child: ProductCardCheckoutWidget(product: widget.productModel),
               ),
               const Gap(16),
               // ---------- Divider ----------
@@ -81,18 +79,49 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
               CustomDividerWidget(),
               const Spacer(),
               // ---------- Est. Total ----------
-              TotalPriceWidget(productModel: widget._productModel),
+              Consumer<Counter>(
+                builder:
+                    (
+                      BuildContext context,
+                      Counter counterProvider,
+                      Widget? child,
+                    ) {
+                      return TotalPriceWidget(
+                        productPrice: double.parse(widget.productModel.price),
+                        quintity: counterProvider.quitity,
+                      );
+                    },
+              ),
 
               // ---------- Checkout button ----------
-              CustomButton(
-                text: 'Checkout',
-                icon: SvgPicture.asset(
-                  'assets/svgs/shopping bag.svg',
-                  width: 20,
-                  height: 20,
-                  color: AppColors.whiteColor,
-                ),
-                onPressed: () {},
+              Consumer<Counter>(
+                builder:
+                    (
+                      BuildContext context,
+                      Counter counterProvider,
+                      Widget? child,
+                    ) {
+                      return CustomButton(
+                        text: 'Checkout',
+                        icon: SvgPicture.asset(
+                          'assets/svgs/shopping bag.svg',
+                          width: 20,
+                          height: 20,
+                          color: AppColors.whiteColor,
+                        ),
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => PlaceOrder(
+                                product: widget.productModel,
+                                quintity: counterProvider.quitity,
+                              ),
+                            ),
+                          );
+                        },
+                      );
+                    },
               ),
             ],
           ),
@@ -103,12 +132,18 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
 }
 
 class TotalPriceWidget extends StatelessWidget {
-  const new({super.key, required this._productModel});
+  const TotalPriceWidget({
+    super.key,
+    required this.productPrice,
+    required this.quintity,
+  });
 
-  final ProductModel _productModel;
+  final double productPrice;
+  final int quintity;
 
   @override
   Widget build(BuildContext context) {
+    double total = productPrice * quintity;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
       child: Row(
@@ -118,16 +153,9 @@ class TotalPriceWidget extends StatelessWidget {
             style: AppStyle.tenorSans14GreyBody.copyWith(letterSpacing: 3),
           ),
           const Spacer(),
-          Consumer<Counter>(
-            builder: (BuildContext context, provider, Widget? child) {
-              int count = provider.count;
-              double price = double.parse(_productModel.price);
-              double total = count * price;
-              return Text(
-                '\$${total.toStringAsFixed(2)}',
-                style: AppStyle.tenorSans16Orange,
-              );
-            },
+          Text(
+            '\$${total.toStringAsFixed(2)}',
+            style: AppStyle.tenorSans16Orange,
           ),
         ],
       ),
@@ -202,105 +230,114 @@ class ProductCardCheckoutWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        SizedBox(
-          width: 100,
-          height: 133,
-          child: Image.asset(product.image, fit: BoxFit.cover),
-        ),
-        const Gap(10),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                product.name,
-                style: AppStyle.tenorSans14Black.copyWith(letterSpacing: 2),
-              ),
-              const Gap(2),
-              Text(product.description, style: AppStyle.tenorSans12DarkGrey),
-              const Gap(10),
-              CustomAddRmoveProductWidget(),
-              const Spacer(),
-              Align(
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  '\$${product.price}',
-                  style: AppStyle.tenorSans15Orange,
+    return SizedBox(
+      width: 313,
+      height: 134,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(
+            width: 100,
+            height: 133,
+            child: Image.asset(product.image, fit: BoxFit.cover),
+          ),
+          const Gap(12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  product.name,
+                  maxLines: 1,
+                  style: AppStyle.tenorSans14Black.copyWith(letterSpacing: 2),
                 ),
-              ),
-              Gap(16),
-            ],
+                const Gap(2),
+                Text(
+                  product.description,
+                  maxLines: 1,
+                  style: AppStyle.tenorSans12DarkGrey,
+                ),
+                const Gap(10),
+                CustomAddRmoveProductWidget(),
+                const Spacer(),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    '\$${product.price}',
+                    style: AppStyle.tenorSans15Orange,
+                  ),
+                ),
+                Gap(16),
+              ],
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }
 
-class CustomHeaderOfBodyWidget extends StatelessWidget {
-  const new({super.key});
+class OrderCardCheckoutWidget extends StatelessWidget {
+  const OrderCardCheckoutWidget({
+    super.key,
+    required this.product,
+    required this.quintity,
+  });
+  final ProductModel product;
+  final quintity;
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        // ---------- Title ----------
-        Center(
-          child: Text(
-            'CHECKOUT',
-            style: AppStyle.tenorSans18Black,
-            textAlign: TextAlign.center,
+    return SizedBox(
+      width: 313,
+      height: 134,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(
+            width: 100,
+            height: 133,
+            child: Image.asset(product.image, fit: BoxFit.cover),
           ),
-        ),
-        const Gap(6),
-        // ---------- Step indicator ----------
-        const Center(child: CustomLineWidget(isblack: true)),
-      ],
-    );
-  }
-}
-
-class CustomAddRmoveProductWidget extends StatefulWidget {
-  const new({super.key});
-
-  @override
-  State<CustomAddRmoveProductWidget> createState() =>
-      _CustomAddRmoveProductWidgetState();
-}
-
-class _CustomAddRmoveProductWidgetState
-    extends State<CustomAddRmoveProductWidget> {
-  @override
-  Widget build(BuildContext context) {
-    final myProvider = context.read<Counter>();
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        CustomCirculeAvatarForIcon(
-          icon: Icons.add,
-          onTap: () {
-            setState(() {
-              myProvider.increment();
-            });
-          },
-        ),
-        const Gap(12),
-        Text(myProvider.count.toString(), style: AppStyle.tenorSans14Black),
-        const Gap(12),
-        CustomCirculeAvatarForIcon(
-          icon: Icons.remove,
-          onTap: () {
-            setState(() {
-              if (myProvider.count > 1) {
-                myProvider.decrement();
-              }
-            });
-          },
-        ),
-      ],
+          const Gap(12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  product.name,
+                  maxLines: 1,
+                  style: AppStyle.tenorSans14Black.copyWith(letterSpacing: 2),
+                ),
+                const Gap(2),
+                Text(
+                  product.description,
+                  maxLines: 1,
+                  style: AppStyle.tenorSans12DarkGrey,
+                ),
+                const Gap(20),
+                // CustomAddRmoveProductWidget(),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    'Quintity : $quintity',
+                    style: AppStyle.tenorSans15Orange,
+                  ),
+                ),
+                const Spacer(),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    '\$${product.price}',
+                    style: AppStyle.tenorSans15Orange,
+                  ),
+                ),
+                Gap(16),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -316,11 +353,12 @@ class CustomCirculeAvatarForIcon extends StatelessWidget {
       onTap: onTap,
       child: Container(
         decoration: BoxDecoration(
-          border: Border.all(color: AppColors.blackColor, width: 0.08),
-          borderRadius: BorderRadius.circular(50),
+          border: Border.all(color: AppColors.grey1Color, width: 0),
+          // borderRadius: BorderRadius.circular(50),
+          shape: .circle,
         ),
-        width: 22,
-        height: 22,
+        width: 24,
+        height: 24,
         child: Icon(icon, size: 16),
       ),
     );

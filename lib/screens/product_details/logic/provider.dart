@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 class Counter with ChangeNotifier, DiagnosticableTreeMixin {
   int _count = 1;
 
-  int get count => _count;
+  int get quitity => _count;
 
   void increment() {
     _count++;
@@ -25,6 +25,6 @@ class Counter with ChangeNotifier, DiagnosticableTreeMixin {
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
-    properties.add(IntProperty('count', count));
+    properties.add(IntProperty('count', quitity));
   }
 }

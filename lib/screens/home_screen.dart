@@ -50,6 +50,7 @@ class HomeScreen extends StatelessWidget {
 
               CustomScrollView(
                 slivers: [
+                  //svg number 10 and text of october and collection
                   SliverToBoxAdapter(
                     child: Padding(
                       padding: const EdgeInsets.only(top: 120.0, bottom: 16),

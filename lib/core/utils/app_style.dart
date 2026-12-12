@@ -56,6 +56,24 @@ class AppStyle {
     // height: 18,
     color: const Color(0xFF9E9E9E),
   );
+  static TextStyle tenorSans16Balck = TextStyle(
+    overflow: TextOverflow.ellipsis,
+    fontFamily: "Tenor Sans",
+    fontWeight: FontWeight(400),
+    fontSize: 16,
+    letterSpacing: 2,
+    // height: 18,
+    color: Colors.black,
+  );
+  static TextStyle tenorSans18Balck = TextStyle(
+    overflow: TextOverflow.ellipsis,
+    fontFamily: "Tenor Sans",
+    fontWeight: FontWeight(400),
+    fontSize: 18,
+    letterSpacing: 2,
+    // height: 18,
+    color: Colors.black,
+  );
   static TextStyle tenorSans15Grey = TextStyle(
     overflow: TextOverflow.ellipsis,
     fontFamily: "Tenor Sans",
