@@ -8,8 +8,10 @@ class CustomButton extends StatelessWidget {
     required this.text,
     this.icon,
     required this.onPressed,
+    required this.width,
   });
 
+  final double width;
   final String text;
   final Widget? icon;
   final VoidCallback onPressed;
@@ -18,7 +20,7 @@ class CustomButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return SizedBox(
       height: 56,
-      width: double.infinity,
+      width: width,
       child: InkWell(
         onTap: onPressed,
         child: Container(

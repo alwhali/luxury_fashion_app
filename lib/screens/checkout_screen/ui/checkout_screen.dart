@@ -8,26 +8,26 @@ import 'package:luxury_fashion_app/core/utils/widgets/custom_appbar.dart';
 import 'package:luxury_fashion_app/core/utils/widgets/custom_button.dart';
 import 'package:luxury_fashion_app/core/utils/widgets/custom_header_of_body.dart';
 import 'package:luxury_fashion_app/models/product_model.dart';
-import 'package:luxury_fashion_app/screens/place_order/ui/place_order.dart';
-import 'package:luxury_fashion_app/screens/product_details/logic/provider.dart';
+import 'package:luxury_fashion_app/screens/checkout2_screen/ui/checkout2_screen.dart';
+import 'package:luxury_fashion_app/screens/checkout3_screen/ui/checkout3_screen.dart';
+import 'package:luxury_fashion_app/screens/checkout_screen/logic/provider.dart';
 import 'package:provider/provider.dart';
 
-/// Implementation of the Figma frame "Checkout1" (node id 835:3066,
-/// page "Open Fashion Screen", 375x797) inside the existing target file
-/// `lib/screens/product_details.dart`.
-class ProductDetailsScreen extends StatefulWidget {
-  const ProductDetailsScreen({super.key, required this.productModel});
+class CheckoutScreen extends StatefulWidget {
+  const CheckoutScreen({super.key, required this.productModel});
   final ProductModel productModel;
 
   @override
-  State<ProductDetailsScreen> createState() => _ProductDetailsScreenState();
+  State<CheckoutScreen> createState() => _CheckoutScreenState();
 }
 
-class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
+class _CheckoutScreenState extends State<CheckoutScreen> {
   @override
   Widget build(BuildContext context) {
     // final myProvider =Provider.of<Counter>(context);
     // final myProvider = context.read<Counter>();
+    final screenSize = MediaQuery.sizeOf(context);
+
     return Scaffold(
       backgroundColor: AppColors.whiteColor,
       appBar: CustomAppBar(isBlack: false),
@@ -38,7 +38,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const Gap(34),
-              CustomHeaderOfBodyWidget(Title: 'CHECKOUT'),
+              CustomHeaderOfBodyWidget(title: 'CHECKOUT'),
               const Gap(20),
 
               // ---------- Cart item ----------
@@ -102,6 +102,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                       Widget? child,
                     ) {
                       return CustomButton(
+                        width: screenSize.width,
                         text: 'Checkout',
                         icon: SvgPicture.asset(
                           'assets/svgs/shopping bag.svg',
@@ -113,7 +114,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (context) => PlaceOrder(
+                              builder: (context) => Checkout2Screen(
                                 product: widget.productModel,
                                 quintity: counterProvider.quitity,
                               ),
@@ -259,6 +260,7 @@ class ProductCardCheckoutWidget extends StatelessWidget {
                 ),
                 const Gap(10),
                 CustomAddRmoveProductWidget(),
+
                 const Spacer(),
                 Align(
                   alignment: Alignment.centerLeft,
@@ -337,29 +339,6 @@ class OrderCardCheckoutWidget extends StatelessWidget {
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-class CustomCirculeAvatarForIcon extends StatelessWidget {
-  const CustomCirculeAvatarForIcon({super.key, required this.icon, this.onTap});
-  final IconData icon;
-  final void Function()? onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        decoration: BoxDecoration(
-          border: Border.all(color: AppColors.grey1Color, width: 0),
-          // borderRadius: BorderRadius.circular(50),
-          shape: .circle,
-        ),
-        width: 24,
-        height: 24,
-        child: Icon(icon, size: 16),
       ),
     );
   }

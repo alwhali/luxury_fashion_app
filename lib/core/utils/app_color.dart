@@ -12,4 +12,7 @@ class AppColors {
   static Color greyBodyColor = const Color(0xFF333333);
   static Color greyLabelColor = const Color(0xFF555555);
   static Color offWhiteColor = const Color(0xFFFCFCFC);
+  static Color greyPlaceholderColor = const Color(0xFF888888);
+  static Color inputBgColor = const Color(0xFFF9F9F9);
+  static Color darkTextColor = const Color(0xFF1A1A1A);
 }

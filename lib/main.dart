@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:luxury_fashion_app/screens/home_screen.dart';
-import 'package:luxury_fashion_app/screens/product_details/logic/provider.dart';
-import 'package:provider/provider.dart';
 
 void main() {
   runApp(const MyApp());

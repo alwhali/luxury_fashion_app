@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:luxury_fashion_app/core/utils/app_style.dart';
-import 'package:luxury_fashion_app/screens/product_details/logic/provider.dart';
-import 'package:luxury_fashion_app/screens/product_details/ui/product_details.dart'
+import 'package:luxury_fashion_app/screens/checkout_screen/logic/provider.dart';
+import 'package:luxury_fashion_app/screens/checkout_screen/ui/checkout_screen.dart'
     show CustomCirculeAvatarForIcon;
 import 'package:provider/provider.dart';
 
 class CustomAddRmoveProductWidget extends StatelessWidget {
-  const new({super.key});
+  const CustomAddRmoveProductWidget({super.key});
 
   @override
   Widget build(BuildContext context) {

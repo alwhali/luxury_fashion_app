@@ -3,17 +3,29 @@ import 'package:luxury_fashion_app/core/utils/app_color.dart';
 import 'package:luxury_fashion_app/core/utils/app_style.dart';
 
 class CustomInputField extends StatelessWidget {
-  const CustomInputField({super.key, required this.hint, this.width});
+  const CustomInputField({
+    super.key,
+    required this.hint,
+    this.width,
+    required this.controller,
+  });
 
   final String hint;
   final double? width;
+  final TextEditingController controller;
 
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 50,
+      height: 64,
       width: width,
-      child: TextField(
+      child: TextFormField(
+        validator: (value) {
+          if (value == null || value == '') {
+            return "can not be empty";
+          }
+        },
+        controller: controller,
         style: TextStyle(
           fontFamily: 'Tenor Sans',
           fontSize: 15,

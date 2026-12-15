@@ -150,4 +150,26 @@ class AppStyle {
     fontSize: 14,
     color: AppColors.greyBodyColor,
   );
+  static TextStyle tenorSans14Placeholder = TextStyle(
+    overflow: TextOverflow.ellipsis,
+    fontFamily: "Tenor Sans",
+    fontWeight: FontWeight(400),
+    fontSize: 14,
+    letterSpacing: 1,
+    color: AppColors.greyPlaceholderColor,
+  );
+  static TextStyle tenorSans16GreyLabel = TextStyle(
+    overflow: TextOverflow.ellipsis,
+    fontFamily: "Tenor Sans",
+    fontWeight: FontWeight(400),
+    fontSize: 16,
+    color: AppColors.greyLabelColor,
+  );
+  static TextStyle tenorSans18Dark = TextStyle(
+    overflow: TextOverflow.ellipsis,
+    fontFamily: "Tenor Sans",
+    fontWeight: FontWeight(400),
+    fontSize: 18,
+    color: AppColors.darkTextColor,
+  );
 }

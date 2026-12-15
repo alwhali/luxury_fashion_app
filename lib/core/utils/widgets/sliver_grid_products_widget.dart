@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:luxury_fashion_app/core/utils/widgets/product_card_widget.dart';
 import 'package:luxury_fashion_app/models/product_model.dart';
-import 'package:luxury_fashion_app/screens/product_details/ui/product_details.dart';
+import 'package:luxury_fashion_app/screens/checkout_screen/ui/checkout_screen.dart';
 
 class SliverGridProductsWidget extends StatelessWidget {
   const SliverGridProductsWidget({super.key, required this.products});
@@ -24,7 +24,7 @@ class SliverGridProductsWidget extends StatelessWidget {
             context,
             MaterialPageRoute(
               builder: (context) =>
-                  ProductDetailsScreen(productModel: products[index]),
+                  CheckoutScreen(productModel: products[index]),
             ),
           ),
         );
