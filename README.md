@@ -381,6 +381,28 @@ No formatter configuration file (`.dart_tool/flutter_format` / `.editorconfig` o
 No explicit performance optimizations (caching, lazy loading, pagination, image optimization, code splitting) were found in the repository. All product data is hardcoded in-memory lists, and images are loaded directly from assets.
 
 ## Screenshots
+The repository includes app screenshots in `assets/screen_shots/`:
+
+- **Home screen**: Home screen
+- <img src="assets/screen_shots/Screenshot_1.png" width ="300" height ="500">
+- <img src="assets/screen_shots/Screenshot_2.png" width ="300" height ="500">
+- <img src="assets/screen_shots/Screenshot_3.png" width ="300" height ="500">
+- <img src="assets/screen_shots/Screenshot_4.png" width ="300" height ="500">
+- **Checkout screen 1**: 
+- <img src="assets/screen_shots/Screenshot_5.png" width ="300" height ="500">
+- **Add Address Screen**: 
+- <img src="assets/screen_shots/Screenshot_6.png" width ="300" height ="500">
+- **Payment method**: 
+- <img src="assets/screen_shots/Screenshot_7.png" width ="300" height ="500">
+- <img src="assets/screen_shots/Screenshot_8.png" width ="300" height ="500">
+- <img src="assets/screen_shots/Screenshot_9.png" width ="300" height ="500">
+- **Checkout screen 2**: 
+- <img src="assets/screen_shots/Screenshot_10.png" width ="300" height ="500">
+- **Payment success dialog screen **: 
+- <img src="assets/screen_shots/Screenshot_11.png" width ="300" height ="500">
+
+---
+
 [Home screen](./assets/screen_shots/Screenshot_1.png)
 
 Placeholder descriptions for the sections below cannot be verified from the repository:
