@@ -185,8 +185,8 @@ class SuccessPaymentDialog extends StatelessWidget {
                   color: AppColors.pureBlackColor,
                   alignment: Alignment.center,
                   child: Text(
-                    'Submit',
-                    style: AppStyle.tenorSans16Cream.copyWith(letterSpacing: 4),
+                    'Submit'.toUpperCase(),
+                    style: AppStyle.tenorSans14White,
                   ),
                 ),
               ),
@@ -206,8 +206,8 @@ class SuccessPaymentDialog extends StatelessWidget {
                   ),
                   alignment: Alignment.center,
                   child: Text(
-                    'Back to home',
-                    style: AppStyle.tenorSans16Black.copyWith(letterSpacing: 4),
+                    'Back to home'.toUpperCase(),
+                    style: AppStyle.tenorSans14Black,
                   ),
                 ),
               ),

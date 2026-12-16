@@ -114,6 +114,13 @@ class AppStyle {
     fontSize: 14,
     color: AppColors.pureBlackColor,
   );
+  static TextStyle tenorSans14White = TextStyle(
+    overflow: TextOverflow.ellipsis,
+    fontFamily: "Tenor Sans",
+    fontWeight: FontWeight(400),
+    fontSize: 14,
+    color: AppColors.whiteColor,
+  );
   static TextStyle tenorSans12DarkGrey = TextStyle(
     overflow: TextOverflow.ellipsis,
     fontFamily: "Tenor Sans",
