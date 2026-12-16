@@ -15,4 +15,6 @@ class AppColors {
   static Color greyPlaceholderColor = const Color(0xFF888888);
   static Color inputBgColor = const Color(0xFFF9F9F9);
   static Color darkTextColor = const Color(0xFF1A1A1A);
+  static Color borderColor = const Color(0xFFDEDEDE);
+  static Color lightCreamColor = const Color(0xFFF8F0E7);
 }

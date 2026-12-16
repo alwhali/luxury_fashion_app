@@ -7,6 +7,8 @@ import 'package:luxury_fashion_app/core/utils/widgets/custom_add_remove_product.
 import 'package:luxury_fashion_app/core/utils/widgets/custom_appbar.dart';
 import 'package:luxury_fashion_app/core/utils/widgets/custom_button.dart';
 import 'package:luxury_fashion_app/core/utils/widgets/custom_header_of_body.dart';
+import 'package:luxury_fashion_app/core/utils/widgets/product_card_checkout_widget.dart';
+import 'package:luxury_fashion_app/core/utils/widgets/total_price_widget.dart';
 import 'package:luxury_fashion_app/models/product_model.dart';
 import 'package:luxury_fashion_app/screens/checkout2_screen/ui/checkout2_screen.dart';
 import 'package:luxury_fashion_app/screens/checkout3_screen/ui/checkout3_screen.dart';
@@ -132,38 +134,6 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   }
 }
 
-class TotalPriceWidget extends StatelessWidget {
-  const TotalPriceWidget({
-    super.key,
-    required this.productPrice,
-    required this.quintity,
-  });
-
-  final double productPrice;
-  final int quintity;
-
-  @override
-  Widget build(BuildContext context) {
-    double total = productPrice * quintity;
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
-      child: Row(
-        children: [
-          Text(
-            'EST. TOTAL',
-            style: AppStyle.tenorSans14GreyBody.copyWith(letterSpacing: 3),
-          ),
-          const Spacer(),
-          Text(
-            '\$${total.toStringAsFixed(2)}',
-            style: AppStyle.tenorSans16Orange,
-          ),
-        ],
-      ),
-    );
-  }
-}
-
 class DeliveryRowWidget extends StatelessWidget {
   const new({super.key});
 
@@ -220,125 +190,6 @@ class CustomDividerWidget extends StatelessWidget {
           thickness: 1,
           color: AppColors.lightGreyColor,
         ),
-      ),
-    );
-  }
-}
-
-class ProductCardCheckoutWidget extends StatelessWidget {
-  const new({super.key, required this.product});
-  final ProductModel product;
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      width: 313,
-      height: 134,
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SizedBox(
-            width: 100,
-            height: 133,
-            child: Image.asset(product.image, fit: BoxFit.cover),
-          ),
-          const Gap(12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  product.name,
-                  maxLines: 1,
-                  style: AppStyle.tenorSans14Black.copyWith(letterSpacing: 2),
-                ),
-                const Gap(2),
-                Text(
-                  product.description,
-                  maxLines: 1,
-                  style: AppStyle.tenorSans12DarkGrey,
-                ),
-                const Gap(10),
-                CustomAddRmoveProductWidget(),
-
-                const Spacer(),
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: Text(
-                    '\$${product.price}',
-                    style: AppStyle.tenorSans15Orange,
-                  ),
-                ),
-                Gap(16),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class OrderCardCheckoutWidget extends StatelessWidget {
-  const OrderCardCheckoutWidget({
-    super.key,
-    required this.product,
-    required this.quintity,
-  });
-  final ProductModel product;
-  final quintity;
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      width: 313,
-      height: 134,
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SizedBox(
-            width: 100,
-            height: 133,
-            child: Image.asset(product.image, fit: BoxFit.cover),
-          ),
-          const Gap(12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  product.name,
-                  maxLines: 1,
-                  style: AppStyle.tenorSans14Black.copyWith(letterSpacing: 2),
-                ),
-                const Gap(2),
-                Text(
-                  product.description,
-                  maxLines: 1,
-                  style: AppStyle.tenorSans12DarkGrey,
-                ),
-                const Gap(20),
-                // CustomAddRmoveProductWidget(),
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: Text(
-                    'Quintity : $quintity',
-                    style: AppStyle.tenorSans15Orange,
-                  ),
-                ),
-                const Spacer(),
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: Text(
-                    '\$${product.price}',
-                    style: AppStyle.tenorSans15Orange,
-                  ),
-                ),
-                Gap(16),
-              ],
-            ),
-          ),
-        ],
       ),
     );
   }

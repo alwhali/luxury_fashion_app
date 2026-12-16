@@ -7,9 +7,12 @@ import 'package:luxury_fashion_app/core/utils/widgets/client_adress-widget.dart'
 import 'package:luxury_fashion_app/core/utils/widgets/custom_appbar.dart';
 import 'package:luxury_fashion_app/core/utils/widgets/custom_button.dart';
 import 'package:luxury_fashion_app/core/utils/widgets/custom_header_of_body.dart';
+import 'package:luxury_fashion_app/core/utils/widgets/order_card_checkout_widget.dart';
+import 'package:luxury_fashion_app/core/utils/widgets/total_price_widget.dart';
 import 'package:luxury_fashion_app/models/address_model.dart';
 import 'package:luxury_fashion_app/models/product_model.dart';
 import 'package:luxury_fashion_app/screens/checkout_screen/ui/checkout_screen.dart';
+import 'package:luxury_fashion_app/screens/success_payment_dailog.dart';
 
 class Checkout3Screen extends StatelessWidget {
   Checkout3Screen({super.key, required this.product, required this.quintity});
@@ -34,85 +37,78 @@ class Checkout3Screen extends StatelessWidget {
       backgroundColor: AppColors.whiteColor,
       appBar: CustomAppBar(isBlack: false),
       body: SafeArea(
-        child: Stack(
-          children: [
-            Positioned(
-              bottom: 0,
-              right: 0,
-              left: 0,
-              child: Column(
-                children: [
-                  TotalPriceWidget(
-                    productPrice: double.parse(product.price),
-                    quintity: quintity,
-                  ),
-                  CustomButton(
-                    width: screenSize.width,
-                    text: 'Checkout',
-                    icon: SvgPicture.asset(
-                      'assets/svgs/shopping bag.svg',
-                      width: 20,
-                      height: 20,
-                      color: AppColors.whiteColor,
-                    ),
-                    onPressed: () {},
-                  ),
-                ],
+        child: SizedBox(
+          height: screenSize.height,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Gap(34),
+              CustomHeaderOfBodyWidget(title: "CHECKOUT"),
+              const Gap(20),
+              // clientCardInfoWidget(),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 32.0),
+                child: ClientAdressWidget(addressModel: addressModel),
               ),
-            ),
-            SizedBox(
-              height: screenSize.height,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Gap(34),
-                  CustomHeaderOfBodyWidget(title: "CHECKOUT"),
-                  const Gap(20),
-                  // clientCardInfoWidget(),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 32.0),
-                    child: ClientAdressWidget(addressModel: addressModel),
-                  ),
-                  const Gap(24),
-                  CustomDividerWidget(),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(
-                      vertical: 24.0,
-                      horizontal: 32,
-                    ),
-                    child: SizedBox(
-                      width: screenSize.width,
-                      child: Row(
-                        mainAxisAlignment: .spaceBetween,
-                        children: [
-                          SvgPicture.asset("assets/svgs/MasterCard.svg"),
-                          Text(
-                            "Master Card ending  ••••89",
-                            style: AppStyle.tenorSans14Black,
-                          ),
-                          Icon(
-                            Icons.arrow_forward_ios_sharp,
-                            size: 16,
-                            color: AppColors.grey1Color,
-                          ),
-                        ],
+              const Gap(24),
+              CustomDividerWidget(),
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  vertical: 24.0,
+                  horizontal: 32,
+                ),
+                child: SizedBox(
+                  width: screenSize.width,
+                  child: Row(
+                    mainAxisAlignment: .spaceBetween,
+                    children: [
+                      SvgPicture.asset("assets/svgs/MasterCard.svg"),
+                      Text(
+                        "Master Card ending  ••••89",
+                        style: AppStyle.tenorSans14Black,
                       ),
-                    ),
+                      Icon(
+                        Icons.arrow_forward_ios_sharp,
+                        size: 16,
+                        color: AppColors.grey1Color,
+                      ),
+                    ],
                   ),
-                  CustomDividerWidget(),
-                  const Gap(24),
-
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                    child: OrderCardCheckoutWidget(
-                      product: product,
-                      quintity: quintity,
-                    ),
-                  ),
-                ],
+                ),
               ),
-            ),
-          ],
+              CustomDividerWidget(),
+              const Gap(24),
+
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                child: OrderCardCheckoutWidget(
+                  product: product,
+                  quintity: quintity,
+                ),
+              ),
+              Spacer(),
+              TotalPriceWidget(
+                productPrice: double.parse(product.price),
+                quintity: quintity,
+              ),
+              CustomButton(
+                width: screenSize.width,
+                text: 'Checkout',
+                icon: SvgPicture.asset(
+                  'assets/svgs/shopping bag.svg',
+                  width: 20,
+                  height: 20,
+                  color: AppColors.whiteColor,
+                ),
+                onPressed: () {
+                  showDialog(
+                    context: context,
+                    builder: (context) => SuccessPaymentDialog(),
+                  );
+                },
+              ),
+            ],
+          ),
         ),
       ),
     );

@@ -18,42 +18,37 @@ class _PaymentMethodState extends State<PaymentMethod> {
   @override
   Widget build(BuildContext context) {
     final screenSize = MediaQuery.sizeOf(context);
-    return Scaffold(
-      backgroundColor: AppColors.whiteColor,
+    return GestureDetector(
+      onTap: () => FocusScope.of(context).unfocus(),
+      child: Scaffold(
+        backgroundColor: AppColors.whiteColor,
 
-      appBar: CustomAppBar(isBlack: false),
-      body: SafeArea(
-        child: Stack(
-          children: [
-            Positioned(
-              bottom: 0,
-              left: 0,
-              right: 0,
-              child: CustomButton(
-                width: screenSize.width,
-                text: "Add Card",
-                onPressed: () {},
+        appBar: CustomAppBar(isBlack: false),
+        body: SafeArea(
+          child: SingleChildScrollView(
+            child: SizedBox(
+              height: screenSize.height,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+
+                children: [
+                  const Gap(34),
+                  CustomHeaderOfBodyWidget(title: "Payment method"),
+                  const Gap(8),
+                  CustomCreditCardWidget(
+                    formKey: formKey,
+                    autovalidateMode: .disabled,
+                  ),
+                  Gap(142),
+                  CustomButton(
+                    width: screenSize.width,
+                    text: "Add Card",
+                    onPressed: () {},
+                  ),
+                ],
               ),
             ),
-            SingleChildScrollView(
-              child: SizedBox(
-                height: screenSize.height,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-
-                  children: [
-                    const Gap(34),
-                    CustomHeaderOfBodyWidget(title: "Payment method"),
-                    const Gap(8),
-                    // CustomCreditCardWidget(
-                    //   formKey: formKey,
-                    //   autovalidateMode: .disabled,
-                    // ),
-                  ],
-                ),
-              ),
-            ),
-          ],
+          ),
         ),
       ),
     );

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:luxury_fashion_app/core/utils/widgets/product_card_widget.dart';
 import 'package:luxury_fashion_app/models/product_model.dart';
-import 'package:luxury_fashion_app/screens/home_screen.dart';
 
 class GridViewOfProductsWidget extends StatelessWidget {
   const GridViewOfProductsWidget({super.key});
