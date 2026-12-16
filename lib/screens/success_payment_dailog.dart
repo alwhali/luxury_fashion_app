@@ -27,10 +27,11 @@ class SuccessPaymentDialog extends StatelessWidget {
             Positioned(
               top: 8,
               right: 8,
-              child: SizedBox(
-                width: 24,
-                height: 24,
-                child: SvgPicture.asset('assets/svgs/close.svg'),
+              child: IconButton(
+                icon: Icon(Icons.close),
+                onPressed: () {
+                  Navigator.pop(context);
+                },
               ),
             ),
 

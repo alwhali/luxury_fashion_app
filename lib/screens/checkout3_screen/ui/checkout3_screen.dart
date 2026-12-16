@@ -15,23 +15,18 @@ import 'package:luxury_fashion_app/screens/checkout_screen/ui/checkout_screen.da
 import 'package:luxury_fashion_app/screens/success_payment_dailog.dart';
 
 class Checkout3Screen extends StatelessWidget {
-  Checkout3Screen({super.key, required this.product, required this.quintity});
+  Checkout3Screen({
+    super.key,
+    required this.product,
+    required this.quintity,
+    required this._addressModel,
+  });
   final ProductModel product;
   final int quintity;
-  final data = {
-    'first_Name': "Iris ",
-    'last_Name': "Watson",
-    'adress': "NH 11523",
-    'city': "Roseville",
-    'state': "Ullamcorper. Street",
-    'zipCode': "606-3727",
-    'phone': "(786) 713-8616",
-  };
+  final AddressModel? _addressModel;
 
   @override
   Widget build(BuildContext context) {
-    AddressModel addressModel = AddressModel.fromMap(data);
-
     final screenSize = MediaQuery.sizeOf(context);
     return Scaffold(
       backgroundColor: AppColors.whiteColor,
@@ -48,7 +43,9 @@ class Checkout3Screen extends StatelessWidget {
               // clientCardInfoWidget(),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 32.0),
-                child: ClientAdressWidget(addressModel: addressModel),
+                child: _addressModel != null
+                    ? ClientAdressWidget(addressModel: _addressModel)
+                    : Container(),
               ),
               const Gap(24),
               CustomDividerWidget(),
@@ -102,6 +99,7 @@ class Checkout3Screen extends StatelessWidget {
                 ),
                 onPressed: () {
                   showDialog(
+                    barrierDismissible: false,
                     context: context,
                     builder: (context) => SuccessPaymentDialog(),
                   );

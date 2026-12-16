@@ -170,6 +170,7 @@ class _Checkout2ScreenState extends State<Checkout2Screen> {
                         builder: (context) => Checkout3Screen(
                           product: widget.product,
                           quintity: widget.quintity,
+                          addressModel: _savedAddress,
                         ),
                       ),
                     );
