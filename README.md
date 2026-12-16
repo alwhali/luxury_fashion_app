@@ -381,17 +381,7 @@ No formatter configuration file (`.dart_tool/flutter_format` / `.editorconfig` o
 No explicit performance optimizations (caching, lazy loading, pagination, image optimization, code splitting) were found in the repository. All product data is hardcoded in-memory lists, and images are loaded directly from assets.
 
 ## Screenshots
-
-Screenshots exist in the repository under `assets/screen_shots/`:
-
-- `Screenshot_1.png` … `Screenshot_11.png`
-- `Screenshot_2png`
-
-The specific content of each screenshot cannot be determined from the repository alone. To reference them in this README, use relative paths such as:
-
-```markdown
-![Home screen](./assets/screen_shots/Screenshot_1.png)
-```
+[Home screen](./assets/screen_shots/Screenshot_1.png)
 
 Placeholder descriptions for the sections below cannot be verified from the repository:
 
